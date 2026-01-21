@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Name Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>Baby Name Generator</h1>
+      <p class="subtitle">Find the perfect name for your little one</p>
+    </header>
+
+    <main>
+      <!-- Input Section -->
+      <section class="input-section">
+        <!-- Last Name -->
+        <div class="input-group">
+          <label for="lastName">Last Name <span class="required">*</span></label>
+          <input 
+            type="text" 
+            id="lastName" 
+            placeholder="e.g., Müller, O'Connor, Smith-Jones"
+            autocomplete="off"
+          >
+          <span class="error-message" id="lastNameError"></span>
+        </div>
+
+        <!-- Languages -->
+        <div class="input-group">
+          <label>Languages Spoken at Home <span class="required">*</span></label>
+          <div class="chips-container" id="languageChips">
+            <button type="button" class="chip" data-lang="English">English</button>
+            <button type="button" class="chip" data-lang="German">German</button>
+            <button type="button" class="chip" data-lang="Dutch">Dutch</button>
+            <button type="button" class="chip" data-lang="French">French</button>
+            <button type="button" class="chip" data-lang="Spanish">Spanish</button>
+            <button type="button" class="chip" data-lang="Italian">Italian</button>
+            <button type="button" class="chip" data-lang="Portuguese">Portuguese</button>
+            <button type="button" class="chip" data-lang="Polish">Polish</button>
+            <button type="button" class="chip" data-lang="Turkish">Turkish</button>
+            <button type="button" class="chip" data-lang="Arabic">Arabic</button>
+            <button type="button" class="chip" data-lang="Hindi">Hindi</button>
+            <button type="button" class="chip" data-lang="Mandarin">Mandarin</button>
+            <button type="button" class="chip" data-lang="Japanese">Japanese</button>
+            <button type="button" class="chip" data-lang="Russian">Russian</button>
+            <button type="button" class="chip" data-lang="Swedish">Swedish</button>
+            <button type="button" class="chip" data-lang="Norwegian">Norwegian</button>
+            <button type="button" class="chip" data-lang="Danish">Danish</button>
+          </div>
+          <div class="add-custom">
+            <input type="text" id="customLanguage" placeholder="Add language...">
+            <button type="button" id="addLanguageBtn" class="btn-small">Add</button>
+          </div>
+          <span class="error-message" id="languageError"></span>
+        </div>
+
+        <!-- Interests -->
+        <div class="input-group">
+          <label>Interests (optional)</label>
+          <div class="chips-container" id="interestChips">
+            <button type="button" class="chip" data-tag="nature">Nature</button>
+            <button type="button" class="chip" data-tag="space">Space</button>
+            <button type="button" class="chip" data-tag="music">Music</button>
+            <button type="button" class="chip" data-tag="art">Art</button>
+            <button type="button" class="chip" data-tag="literature">Literature</button>
+            <button type="button" class="chip" data-tag="history">History</button>
+            <button type="button" class="chip" data-tag="travel">Travel</button>
+            <button type="button" class="chip" data-tag="tech">Tech</button>
+            <button type="button" class="chip" data-tag="science">Science</button>
+            <button type="button" class="chip" data-tag="mythology">Mythology</button>
+            <button type="button" class="chip" data-tag="minimal">Minimal</button>
+            <button type="button" class="chip" data-tag="vintage">Vintage</button>
+            <button type="button" class="chip" data-tag="modern">Modern</button>
+            <button type="button" class="chip" data-tag="classic">Classic</button>
+            <button type="button" class="chip" data-tag="elegant">Elegant</button>
+            <button type="button" class="chip" data-tag="cheerful">Cheerful</button>
+          </div>
+          <div class="add-custom">
+            <input type="text" id="customInterest" placeholder="Add interest...">
+            <button type="button" id="addInterestBtn" class="btn-small">Add</button>
+          </div>
+        </div>
+
+        <!-- Gender Selection -->
+        <div class="input-group">
+          <label>Gender</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="gender" value="any" checked>
+              <span>Any</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="F">
+              <span>Girl</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="M">
+              <span>Boy</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="input-group">
+          <label>Name Mode</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="mode" value="one" checked>
+              <span>One name (First Last)</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="mode" value="two">
+              <span>Two names (First Middle Last)</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <section class="action-buttons">
+        <button type="button" id="generateBtn" class="btn btn-primary">
+          <span class="btn-icon">✨</span> Generate
+        </button>
+        <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+      </section>
+
+      <!-- Output Section -->
+      <section class="output-section" id="outputSection" style="display: none;">
+        <div class="name-card">
+          <div class="name-display">
+            <span id="generatedName">Emma Rose Miller</span>
+          </div>
+          <div class="name-actions">
+            <button type="button" id="favoriteBtn" class="btn btn-icon-only" title="Add to favorites">
+              <span class="star">☆</span>
+            </button>
+            <button type="button" id="nextBtn" class="btn btn-secondary">
+              Skip / Next
+            </button>
+          </div>
+          <details class="why-section">
+            <summary>Why this works</summary>
+            <ul id="whyList">
+              <li>Matches interests: nature, classic</li>
+              <li>Flows well with Miller</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <!-- Favorites Section -->
+      <section class="favorites-section">
+        <div class="favorites-header">
+          <button type="button" id="toggleFavorites" class="btn btn-text">
+            <span class="arrow">▶</span> Favorites (<span id="favCount">0</span>)
+          </button>
+          <button type="button" id="clearFavoritesBtn" class="btn btn-text btn-danger" style="display: none;">
+            Clear All
+          </button>
+        </div>
+        <div class="favorites-list" id="favoritesList" style="display: none;">
+          <p class="empty-state" id="emptyFavorites">No favorites yet. Generate some names and save your favorites!</p>
+          <ul id="favoritesUl"></ul>
+          <button type="button" id="copyFavoritesBtn" class="btn btn-small" style="display: none;">
+            Copy All to Clipboard
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made with care for expecting parents</p>
+    </footer>
+  </div>
+
+  <script src="data/names.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
